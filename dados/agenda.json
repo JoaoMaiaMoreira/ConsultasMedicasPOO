@@ -11,6 +11,12 @@
     "especialidade" : "CLINICO_GERAL",
     "ativo" : true,
     "valorConsulta" : "300.00"
+  }, {
+    "id" : "fed879c5-eed7-4abc-9db0-334e2e3bcb66",
+    "nome" : "Rocky",
+    "especialidade" : "FISIOTERAPIA",
+    "ativo" : true,
+    "valorConsulta" : "2000.00"
   } ],
   "horarios" : [ {
     "profissionalId" : "0ad4e465-34e5-4ecc-aa47-09a037d8dc82",

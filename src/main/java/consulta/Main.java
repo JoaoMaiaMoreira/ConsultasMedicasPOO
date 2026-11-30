@@ -125,9 +125,13 @@ public class Main {
                 case 4 -> System.out.println("\n" + agenda.gerarRelatorio());
                 case 5 -> concluirConsulta(profissional);
                 case 6 -> {
-                    agenda.desativarProfissional(profissional.getId());
-                    System.out.println("Cadastro desativado.");
-                    voltar = true;
+                    try {
+                        agenda.desativarProfissional(profissional.getId());
+                        System.out.println("Cadastro desativado.");
+                        voltar = true;
+                    } catch (DominioException e) {
+                        System.out.println(e.getMessage());
+                    }
                 }
                 case 0 -> voltar = true;
                 default -> System.out.println("Opção inválida.");

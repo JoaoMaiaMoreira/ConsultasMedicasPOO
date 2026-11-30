@@ -4,6 +4,7 @@ import consulta.excecao.DominioException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -43,5 +44,7 @@ class ProfissionalTest {
         assertThrows(DominioException.class, () -> new Profissional(id, null, EspecialidadeEnum.ODONTOLOGIA));
         assertThrows(DominioException.class, () -> new Profissional(id, "   ", EspecialidadeEnum.ODONTOLOGIA));
         assertThrows(DominioException.class, () -> new Profissional(id, "Dr. Nome", null));
+        assertThrows(DominioException.class, () -> new Profissional(id, "Dr. Nome", EspecialidadeEnum.ODONTOLOGIA, new BigDecimal("-1")));
+        assertThrows(DominioException.class, () -> new Profissional(id, "Dr. Nome", EspecialidadeEnum.ODONTOLOGIA, new BigDecimal("10000.01")));
     }
 }

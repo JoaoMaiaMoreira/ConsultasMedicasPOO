@@ -18,6 +18,9 @@ public class PrecoFixoStrategy implements CalculadoraPreco {
         if (valorFixo.compareTo(BigDecimal.ZERO) < 0) {
             throw new DominioException("O valor fixo da consulta não pode ser negativo.");
         }
+        if (valorFixo.compareTo(ValorConsultaRecord.VALOR_MAXIMO) > 0) {
+            throw new DominioException("O valor fixo da consulta não pode passar de R$ 10000,00.");
+        }
         this.valorFixo = valorFixo;
     }
 

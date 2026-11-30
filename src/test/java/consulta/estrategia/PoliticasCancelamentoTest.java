@@ -20,6 +20,11 @@ class PoliticasCancelamentoTest {
         assertDoesNotThrow(() -> new CancelamentoLivreStrategy().validarCancelamento(c, LocalDateTime.now()));
     }
 
+    @Test void cancelamentoLivreRejeitaDepoisDoFim() {
+        Consulta c = consulta(LocalDateTime.now().minusHours(3));
+        assertThrows(DominioException.class, () -> new CancelamentoLivreStrategy().validarCancelamento(c, LocalDateTime.now()));
+    }
+
     @Test void cancelamentoComAntecedenciaRejeitaMenosDe24Horas() {
         LocalDateTime inicio = LocalDateTime.now().plusHours(10);
         Consulta c = consulta(inicio);

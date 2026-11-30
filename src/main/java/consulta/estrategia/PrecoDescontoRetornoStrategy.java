@@ -19,6 +19,9 @@ public class PrecoDescontoRetornoStrategy implements CalculadoraPreco {
         if (precoBase.compareTo(BigDecimal.ZERO) < 0) {
             throw new DominioException("O preço base não pode ser negativo.");
         }
+        if (precoBase.compareTo(ValorConsultaRecord.VALOR_MAXIMO) > 0) {
+            throw new DominioException("O preço base não pode passar de R$ 10000,00.");
+        }
         if (percentualDesconto.compareTo(BigDecimal.ZERO) < 0 || percentualDesconto.compareTo(new BigDecimal("100")) > 0) {
             throw new DominioException("O percentual de desconto deve estar entre 0% e 100%.");
         }

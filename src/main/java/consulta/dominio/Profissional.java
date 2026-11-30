@@ -23,6 +23,9 @@ public class Profissional {
         if (valorConsulta == null || valorConsulta.compareTo(BigDecimal.ZERO) < 0) {
             throw new DominioException("O valor da consulta não pode ser nulo ou negativo.");
         }
+        if (valorConsulta.compareTo(ValorConsultaRecord.VALOR_MAXIMO) > 0) {
+            throw new DominioException("O valor da consulta não pode passar de R$ 10000,00.");
+        }
         this.id = id;
         this.nome = nome.trim();
         this.especialidade = especialidade;

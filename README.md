@@ -4,11 +4,26 @@
 
 https://github.com/JoaoMaiaMoreira/ConsultasMedicasPOO
 
+## Integrante
+João Maia Moreira. Trabalho individual.
+
 ## Variante
 **Serviços e atendimentos.** O recurso disputado é a agenda do profissional de saúde.
 
 ## Regra específica do domínio
 Uma consulta de retorno deve pertencer ao mesmo paciente e profissional da consulta anterior e ocorrer em até 30 dias.
+
+## Requisitos do enunciado
+- RF1: cadastro e consulta de pacientes, com UUID e dados obrigatórios.
+- RF2: cadastro, consulta, ativação e desativação de médicos.
+- RF3: período com início, fim e detecção de sobreposição (`PeriodoRecord`).
+- RF4: a consulta liga paciente, médico e horário; recusa cadastro inexistente, médico inativo, horário fora da agenda ou horário ocupado.
+- RF5: estados `AGENDADA`, `CONCLUIDA` e `CANCELADA`, sem transição inválida.
+- RF6: duas políticas de cancelamento, escolhidas no menu.
+- RF7: preço fixo e preço com desconto de retorno, sempre com `BigDecimal`.
+- RF8: filtros e ordenação de consultas com streams.
+- RF9: gravação e leitura em `dados/agenda.json`.
+- RF10: relatório com totais da agenda.
 
 ## Funcionalidades implementadas
 - Cadastro de pacientes com identificador UUID e validação de dados obrigatórios.
@@ -55,7 +70,7 @@ A suíte de testes automatizados cobre as entidades, as estratégias de preço e
 - Checkpoint 1: entidades, objetos de valor, validações e testes.
 - Checkpoint 2: composição, polimorfismo, repositório genérico, filtros e consultas.
 - Checkpoint 3: estratégias de cancelamento, JSON, restauração e testes.
-- Entrega final: menu, relatórios, documentação e diagrama em `docs/classes.mmd`.
+- Entrega final: menu, relatórios, documentação e diagrama em `docs/modelagem-inicial.png`.
 
 Consulte `docs/checkpoints.md` para as evidências detalhadas.
 

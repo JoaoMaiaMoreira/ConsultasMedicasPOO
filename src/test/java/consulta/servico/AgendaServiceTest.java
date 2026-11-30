@@ -50,6 +50,39 @@ class AgendaServiceTest {
     }
 
     @Test
+    void deveRecusarMesmoPacienteEmDoisMedicosNoMesmoHorario() {
+        AgendaService agenda = new AgendaService();
+        Paciente paciente = new Paciente(UUID.randomUUID(), "Ana", "123", "");
+        Profissional cardio = new Profissional(UUID.randomUUID(), "Dra. Ana", EspecialidadeEnum.CARDIOLOGIA, new BigDecimal("100"));
+        Profissional clinico = new Profissional(UUID.randomUUID(), "Dr. Bruno", EspecialidadeEnum.CLINICO_GERAL, new BigDecimal("80"));
+        agenda.cadastrarPaciente(paciente);
+        agenda.cadastrarProfissional(cardio);
+        agenda.cadastrarProfissional(clinico);
+        LocalDateTime inicio = LocalDateTime.of(LocalDate.now().plusDays(4), LocalTime.of(9, 0));
+        agenda.cadastrarDisponibilidade(cardio, inicio, inicio.plusHours(1));
+        agenda.cadastrarDisponibilidade(clinico, inicio, inicio.plusHours(1));
+        PeriodoRecord periodo = new PeriodoRecord(inicio, inicio.plusHours(1));
+
+        agenda.agendar(paciente, cardio, periodo);
+        assertThrows(DominioException.class, () -> agenda.agendar(paciente, clinico, periodo));
+    }
+
+    @Test
+    void naoDeveDesativarMedicoComConsultaAgendada() {
+        AgendaService agenda = new AgendaService();
+        Paciente paciente = new Paciente(UUID.randomUUID(), "Caio", "555", "");
+        Profissional medico = new Profissional(UUID.randomUUID(), "Dra. Rita", EspecialidadeEnum.ODONTOLOGIA, new BigDecimal("120"));
+        agenda.cadastrarPaciente(paciente);
+        agenda.cadastrarProfissional(medico);
+        LocalDateTime inicio = LocalDateTime.of(LocalDate.now().plusDays(5), LocalTime.of(11, 0));
+        agenda.cadastrarDisponibilidade(medico, inicio, inicio.plusHours(1));
+        agenda.agendar(paciente, medico, new PeriodoRecord(inicio, inicio.plusHours(1)));
+
+        assertThrows(DominioException.class, () -> agenda.desativarProfissional(medico.getId()));
+        assertTrue(medico.isAtivo());
+    }
+
+    @Test
     void deveAgendarRetornoComDescontoEManterVinculo() {
         AgendaService agenda = new AgendaService();
         Paciente paciente = new Paciente(UUID.randomUUID(), "Carla", "789", "");

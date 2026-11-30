@@ -37,8 +37,8 @@ Este documento relaciona os itens do enunciado aos arquivos e testes do projeto.
 
 ## Entrega final e demonstração
 
-- `README.md`: variante, tecnologias, requisitos e comandos.
+- `README.md`: variante, integrante, requisitos e comandos.
 - `docs/decisoes.md`: decisões e alternativas descartadas.
-- `docs/classes.mmd`: diagrama Mermaid.
-- `IA_USAGE.md`: registro de uso de IA e verificações pendentes.
+- `docs/modelagem-inicial.png`: diagrama de classes.
+- `IA_USAGE.md`: registro de uso de IA e como o resultado foi conferido.
 - `Main`: menus de paciente e profissional, agendamento, retorno, cancelamento, conclusão e relatório.

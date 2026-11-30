@@ -87,3 +87,25 @@ Registre decisões que afetem o modelo, a API, as dependências ou a evolução.
 - **Decisão:** manter a validação do vínculo em `Consulta.vincularProxima` e coordenar o fluxo em `AgendaService.agendarRetorno`.
 - **Consequências:** a regra não depende da interface de terminal; o retorno recebe desconto de 10% após a validação.
 - **Verificação:** a equipe deve testar retorno válido, paciente/profissional diferentes, prazo superior a 30 dias e tentativa de criar mais de um retorno.
+
+---
+
+### 10. Interface, enum e record em vez de classe abstrata ou tipo selado
+
+- **Data:** 29/11/2026
+- **Problema observado:** o enunciado pede uma escolha consciente entre interface, classe abstrata, classe concreta, enum e tipo selado.
+- **Alternativas consideradas:** classe abstrata para preço e cancelamento, ou um tipo selado fechando as estratégias.
+- **Decisão:** usar interface quando o que muda é o comportamento (`CalculadoraPreco` e `PoliticaCancelamento`). Usar enum para um conjunto fixo e pequeno (`EspecialidadeEnum` e `StatusConsultaEnum`). Usar record para valor imutável (`PeriodoRecord` e `ValorConsultaRecord`). As entidades com identidade ficam em classe concreta. Não usei classe abstrata nem sealed porque nenhuma hierarquia precisava de estado compartilhado nem de uma lista fechada de subclasses.
+- **Consequências:** dá para trocar a regra de preço ou de cancelamento sem alterar `Consulta`. O conjunto de estados e especialidades fica explícito.
+- **Teste ou evidência:** `PrecoFixoStrategyTest`, `PrecoDescontoRetornoStrategyTest` e `PoliticasCancelamentoTest`.
+
+---
+
+### 11. Limites de preço, duração e capacidade
+
+- **Data:** 29/11/2026
+- **Problema observado:** o enunciado pede preço, duração e capacidade dentro de limites válidos.
+- **Alternativas consideradas:** criar um campo de capacidade no médico, como se fosse uma sala, ou tratar a agenda do médico como um horário que cabe só uma pessoa.
+- **Decisão:** o preço fica entre R$ 0,00 e R$ 10000,00. Cada bloco de agenda dura exatamente uma hora, em hora cheia. A capacidade é uma consulta por horário: outro agendamento no mesmo período é conflito, tanto para o médico quanto para o paciente.
+- **Consequências:** não existe “vaga extra” no mesmo horário. Um valor negativo ou acima do teto é recusado na criação do médico e do valor da consulta.
+- **Teste ou evidência:** `ProfissionalTest`, `HorarioService` (blocos de uma hora) e `AgendaServiceTest` (conflito de horário).

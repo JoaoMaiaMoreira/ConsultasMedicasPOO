@@ -131,6 +131,11 @@ public class ArquivoAgendaJson {
                     profissional.desativar();
                 }
             });
+            for (Consulta consulta : consultas.values()) {
+                if (!consulta.getProfissional().isAtivo() && consulta.getStatus() == StatusConsultaEnum.AGENDADA) {
+                    throw new DominioException("Médico inativo não pode ter consulta agendada no arquivo JSON.");
+                }
+            }
             for (JsonNode n : raiz.path("consultas")) {
                 if (n.has("consultaAnteriorId")) {
                     Consulta atual = consultas.get(UUID.fromString(n.get("id").asText()));
